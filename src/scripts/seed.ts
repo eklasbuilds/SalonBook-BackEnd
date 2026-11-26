@@ -88,26 +88,31 @@ const SAMPLE_SERVICES = [
   },
 ];
 
-async function seedAdmin() {
-  const email = env.SEED_ADMIN_EMAIL.toLowerCase().trim();
-  const passwordHash = await hashPassword(env.SEED_ADMIN_PASSWORD);
+async function seedAccount(options: {
+  name: string;
+  email: string;
+  password: string;
+  role: "admin" | "customer";
+}) {
+  const email = options.email.toLowerCase().trim();
+  const passwordHash = await hashPassword(options.password);
 
-  let adminUser = await User.findOne({ email });
-  if (!adminUser) {
-    adminUser = await User.create({
-      name: env.SEED_ADMIN_NAME,
+  let userRecord = await User.findOne({ email });
+  if (!userRecord) {
+    userRecord = await User.create({
+      name: options.name,
       email,
       image: "",
-      role: "admin",
+      role: options.role,
       isBlocked: false,
       emailVerified: true,
     });
   } else {
-    adminUser.name = env.SEED_ADMIN_NAME;
-    adminUser.role = "admin";
-    adminUser.isBlocked = false;
-    adminUser.emailVerified = true;
-    await adminUser.save();
+    userRecord.name = options.name;
+    userRecord.role = options.role;
+    userRecord.isBlocked = false;
+    userRecord.emailVerified = true;
+    await userRecord.save();
   }
 
   const db = mongoose.connection.db;
@@ -117,11 +122,11 @@ async function seedAdmin() {
 
   const accountCollection = db.collection("account");
   await accountCollection.updateOne(
-    { userId: adminUser._id, providerId: "credential" },
+    { userId: userRecord._id, providerId: "credential" },
     {
       $set: {
-        userId: adminUser._id,
-        accountId: adminUser._id.toString(),
+        userId: userRecord._id,
+        accountId: userRecord._id.toString(),
         providerId: "credential",
         password: passwordHash,
         updatedAt: new Date(),
@@ -133,7 +138,27 @@ async function seedAdmin() {
     { upsert: true }
   );
 
-  console.log(`Admin account ready: ${email}`);
+  console.log(`${options.role} account ready: ${email}`);
+}
+
+async function seedUsers() {
+  await seedAccount({
+    name: env.SEED_ADMIN_NAME,
+    email: env.SEED_ADMIN_EMAIL,
+    password: env.SEED_ADMIN_PASSWORD,
+    role: "admin",
+  });
+
+  const seedUserEmail = process.env.SEED_USER_EMAIL?.trim();
+  const seedUserPassword = process.env.SEED_USER_PASSWORD?.trim();
+  if (seedUserEmail && seedUserPassword) {
+    await seedAccount({
+      name: process.env.SEED_USER_NAME?.trim() || "SalonBook Customer",
+      email: seedUserEmail,
+      password: seedUserPassword,
+      role: "customer",
+    });
+  }
 }
 
 async function seedServices() {
@@ -151,7 +176,7 @@ async function runSeed() {
   try {
     validateRuntimeEnv();
     await connectDB();
-    await seedAdmin();
+    await seedUsers();
     await seedServices();
     console.log("Database seed completed successfully.");
     await mongoose.disconnect();
