@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "salonbook-server",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-26",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "CLIENT_URL": "https://salonbook-client.eklasjs.workers.dev",
+    "ALLOWED_ORIGINS": "https://salonbook-client.eklasjs.workers.dev,http://localhost:3000",
+    "BETTER_AUTH_URL": "https://salonbook-client.eklasjs.workers.dev",
+    "BETTER_AUTH_JWKS_URL": "https://salonbook-client.eklasjs.workers.dev/api/auth/jwks"
+  }
+}

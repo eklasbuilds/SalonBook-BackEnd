@@ -11,25 +11,54 @@ const parseOrigins = (raw: string | undefined, fallback: string): string[] => {
 };
 
 export const env = {
-  PORT: Number(process.env.PORT) || 5000,
-  NODE_ENV: process.env.NODE_ENV || "development",
-  MONGODB_URI: process.env.MONGODB_URI || "",
-  BETTER_AUTH_URL: (process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/+$/, ""),
-  BETTER_AUTH_JWKS_URL:
-    process.env.BETTER_AUTH_JWKS_URL ||
-    `${(process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/+$/, "")}/api/auth/jwks`,
-  BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET || "",
-  CLIENT_URL: (process.env.CLIENT_URL || "http://localhost:3000").replace(/\/+$/, ""),
-  ALLOWED_ORIGINS: parseOrigins(
-    process.env.ALLOWED_ORIGINS,
-    process.env.CLIENT_URL || "http://localhost:3000"
-  ),
-  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY || "",
-  STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET || "",
-  IMGBB_API_KEY: process.env.IMGBB_API_KEY || "",
-  SEED_ADMIN_NAME: process.env.SEED_ADMIN_NAME || "SalonBook Admin",
-  SEED_ADMIN_EMAIL: process.env.SEED_ADMIN_EMAIL || "admin@salonbook.com",
-  SEED_ADMIN_PASSWORD: process.env.SEED_ADMIN_PASSWORD || "Admin@1234",
+  get PORT(): number {
+    return Number(process.env.PORT) || 5000;
+  },
+  get NODE_ENV(): string {
+    return process.env.NODE_ENV || "development";
+  },
+  get MONGODB_URI(): string {
+    return process.env.MONGODB_URI || "";
+  },
+  get BETTER_AUTH_URL(): string {
+    return (process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/+$/, "");
+  },
+  get BETTER_AUTH_JWKS_URL(): string {
+    return (
+      process.env.BETTER_AUTH_JWKS_URL ||
+      `${(process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/+$/, "")}/api/auth/jwks`
+    );
+  },
+  get BETTER_AUTH_SECRET(): string {
+    return process.env.BETTER_AUTH_SECRET || "";
+  },
+  get CLIENT_URL(): string {
+    return (process.env.CLIENT_URL || "http://localhost:3000").replace(/\/+$/, "");
+  },
+  get ALLOWED_ORIGINS(): string[] {
+    return parseOrigins(
+      process.env.ALLOWED_ORIGINS,
+      process.env.CLIENT_URL || "http://localhost:3000"
+    );
+  },
+  get STRIPE_SECRET_KEY(): string {
+    return process.env.STRIPE_SECRET_KEY || "";
+  },
+  get STRIPE_WEBHOOK_SECRET(): string {
+    return process.env.STRIPE_WEBHOOK_SECRET || "";
+  },
+  get IMGBB_API_KEY(): string {
+    return process.env.IMGBB_API_KEY || "";
+  },
+  get SEED_ADMIN_NAME(): string {
+    return process.env.SEED_ADMIN_NAME || "SalonBook Admin";
+  },
+  get SEED_ADMIN_EMAIL(): string {
+    return process.env.SEED_ADMIN_EMAIL || "admin@salonbook.com";
+  },
+  get SEED_ADMIN_PASSWORD(): string {
+    return process.env.SEED_ADMIN_PASSWORD || "Admin@1234";
+  },
 };
 
 export const validateRuntimeEnv = (): void => {

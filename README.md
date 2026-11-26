@@ -87,7 +87,8 @@ npm test
 
 ## Live Website Link
 
-- **Live Website**: `<ADD_YOUR_DEPLOYED_CLIENT_URL_HERE>`
+- **Live Website**: https://salonbook-client.eklasjs.workers.dev
+- **Live Server API**: https://salonbook-server.eklasjs.workers.dev
 
 ## Client and Server Repository Links
 
