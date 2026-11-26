@@ -1,7 +1,6 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import morgan from "morgan";
 import { connectDB } from "./config/db.js";
 import { env } from "./config/env.js";
 import { handleStripeWebhook } from "./controllers/payment.controller.js";
@@ -45,7 +44,13 @@ app.use(
 );
 
 if (env.NODE_ENV !== "test") {
-  app.use(morgan("dev"));
+  app.use((req, res, next) => {
+    const start = Date.now();
+    res.on("finish", () => {
+      console.log(`${req.method} ${req.originalUrl} ${res.statusCode} ${Date.now() - start}ms`);
+    });
+    next();
+  });
 }
 
 // Health check

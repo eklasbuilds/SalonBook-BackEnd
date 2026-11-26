@@ -4,6 +4,8 @@ node_modules/
 # Build output
 dist/
 build/
+.wrangler/
+.dev.vars
 
 # Environment variables (NEVER commit secrets)
 .env
