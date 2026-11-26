@@ -11,9 +11,9 @@
   },
   "vars": {
     "NODE_ENV": "production",
-    "CLIENT_URL": "https://salonbook-client.eklasjs.workers.dev",
-    "ALLOWED_ORIGINS": "https://salonbook-client.eklasjs.workers.dev,http://localhost:3000",
-    "BETTER_AUTH_URL": "https://salonbook-client.eklasjs.workers.dev",
-    "BETTER_AUTH_JWKS_URL": "https://salonbook-client.eklasjs.workers.dev/api/auth/jwks"
+    "CLIENT_URL": "https://salonbook.eklas.dev",
+    "ALLOWED_ORIGINS": "https://salonbook.eklas.dev,https://salonbook.eklas.tech,https://salonbook-client.eklasjs.workers.dev,http://localhost:3000",
+    "BETTER_AUTH_URL": "https://salonbook.eklas.dev",
+    "BETTER_AUTH_JWKS_URL": "https://salonbook.eklas.dev/api/auth/jwks"
   }
 }
