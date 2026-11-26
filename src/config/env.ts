@@ -50,6 +50,21 @@ export const env = {
   get IMGBB_API_KEY(): string {
     return process.env.IMGBB_API_KEY || "";
   },
+  get AWS_ENDPOINT_URL_S3(): string {
+    return (process.env.AWS_ENDPOINT_URL_S3 || "").replace(/\/+$/, "");
+  },
+  get AWS_ACCESS_KEY_ID(): string {
+    return process.env.AWS_ACCESS_KEY_ID || "";
+  },
+  get AWS_SECRET_ACCESS_KEY(): string {
+    return process.env.AWS_SECRET_ACCESS_KEY || "";
+  },
+  get AWS_REGION(): string {
+    return process.env.AWS_REGION || "ap-southeast-1";
+  },
+  get S3_BUCKET(): string {
+    return process.env.S3_BUCKET || "uploads";
+  },
   get SEED_ADMIN_NAME(): string {
     return process.env.SEED_ADMIN_NAME || "SalonBook Admin";
   },

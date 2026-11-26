@@ -7,7 +7,7 @@ SalonBook is a role-based salon appointment booking platform where customers can
 - **JWKS-Based JWT Verification**: Verifies Better Auth JWT Bearer tokens via `jose` (`createRemoteJWKSet` + `jwtVerify`) against the Better Auth JWKS endpoint, with live MongoDB user lookup for real-time role and `isBlocked` enforcement.
 - **Role-Based Access Control (RBAC)**: Strict server-side `requireAdmin` and `requireCustomer` middleware across all protected endpoints.
 - **Salon Service Management**: Public active service listing with search by name, category filtering, and price sorting, plus Admin CRUD, active/inactive toggling, and deletion.
-- **ImgBB Image Hosting Proxy**: Keeps `IMGBB_API_KEY` strictly on the server via validated `multer` image uploads (`/api/upload/service-image` and `/api/upload/profile-image`).
+- **Object Storage Image Upload**: Keeps storage credentials strictly on the server via validated `multer` image uploads (`/api/upload/service-image` and `/api/upload/profile-image`) backed by S3-compatible Neon Object Storage (with optional ImgBB fallback).
 - **Appointment Booking & Conflict Prevention**: Enforces active-service checks, future date validation, predefined slot availability, atomic MongoDB partial unique index against duplicate active bookings on the same date and time slot, and strict state transition rules.
 - **Stripe Checkout & Verified Webhook**: Creates Stripe Checkout sessions for confirmed unpaid appointments and updates `paymentStatus` to `paid` and saves `transactions` **only** after verifying the `stripe-signature` webhook event.
 - **User & Profile Management**: Admin customer directory with block/unblock controls and self-profile editing that blocks role/blocked-status tampering.
@@ -80,7 +80,12 @@ npm test
 - `ALLOWED_ORIGINS`
 - `STRIPE_SECRET_KEY`
 - `STRIPE_WEBHOOK_SECRET`
-- `IMGBB_API_KEY`
+- `AWS_ENDPOINT_URL_S3`
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_REGION`
+- `S3_BUCKET`
+- `IMGBB_API_KEY` (optional fallback)
 - `SEED_ADMIN_NAME`
 - `SEED_ADMIN_EMAIL`
 - `SEED_ADMIN_PASSWORD`
