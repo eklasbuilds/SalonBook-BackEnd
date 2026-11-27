@@ -95,7 +95,3 @@ npm test
 - **Live Website**: https://salonbook.eklas.tech
 - **Live Server API**: https://salonbook-api.eklas.tech
 
-## Client and Server Repository Links
-
-- **Client Repository**: `<ADD_YOUR_CLIENT_GITHUB_REPO_URL_HERE>`
-- **Server Repository**: `<ADD_YOUR_SERVER_GITHUB_REPO_URL_HERE>`
